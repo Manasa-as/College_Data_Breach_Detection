@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SecureCampus - College Data Breach Detection and Mitigation Project">
+    <title>SecureCampus | Data Breach Detection</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f8fc;
+            color: #172b4d;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #101d35;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #54d6b0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 22px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #54d6b0;
+        }
+
+        .hero {
+            background: linear-gradient(120deg, #101d35, #174b68);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #54d6b0;
+        }
+
+        .hero p {
+            max-width: 720px;
+            margin: 0 auto 25px;
+            color: #d7e4f0;
+            font-size: 17px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #1d4960;
+            color: #8ef0d2;
+            padding: 7px 17px;
+            border-radius: 25px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #54d6b0;
+            color: #10283b;
+            padding: 12px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 12px;
+            color: #10243e;
+        }
+
+        .section-description {
+            text-align: center;
+            color: #64748b;
+            max-width: 700px;
+            margin: 0 auto 35px;
+        }
+
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            color: #526174;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #e1e8f0;
+            box-shadow: 0 5px 18px rgba(20, 40, 70, 0.05);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(20, 40, 70, 0.10);
+        }
+
+        .card h3 {
+            color: #176b68;
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .tech {
+            background: white;
+        }
+
+        .tech-card {
+            text-align: center;
+            font-weight: bold;
+            color: #174b68;
+        }
+
+        .tech-card span {
+            display: block;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .contact {
+            background: #101d35;
+            color: white;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact p {
+            color: #cbd5e1;
+            margin: 10px 0;
+        }
+
+        footer {
+            background: #0b1528;
+            color: #aab7c9;
+            text-align: center;
+            padding: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                margin: 0 7px;
+                font-size: 12px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 70px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🛡 SecureCampus</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#technologies">Technologies</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="tag">College Mini Project</div>
+
+    <h1>Protecting Data with <span>SecureCampus</span></h1>
+
+    <p>
+        Detection and Mitigation of Real-World Data Breaches
+        through database security monitoring, suspicious
+        activity detection and risk-based alerts.
+    </p>
+
+    <a href="#about" class="button">Explore Project</a>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">About SecureCampus</h2>
+
+    <p class="section-description">
+        A college-based database security project
+        designed to identify potential security threats.
+    </p>
+
+    <div class="about-content">
+        SecureCampus is a web-based application developed
+        to monitor database activities and identify
+        suspicious behaviour in a college environment.
+
+        It provides database security scanning, activity
+        monitoring, threat detection, risk scoring and
+        security alerts to help administrators manage
+        potential database security incidents.
+    </div>
+</section>
+
+<section id="features">
+    <h2 class="section-title">Core Features</h2>
+
+    <p class="section-description">
+        Security features implemented in SecureCampus.
+    </p>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Database Security Scanning</h3>
+            <p>Identifies selected database misconfigurations
+            and security weaknesses.</p>
+        </div>
+
+        <div class="card">
+            <h3>Activity Monitoring</h3>
+            <p>Records login attempts, data access and
+            database modification activities.</p>
+        </div>
+
+        <div class="card">
+            <h3>SQL Injection Detection</h3>
+            <p>Detects common suspicious input patterns
+            during login validation.</p>
+        </div>
+
+        <div class="card">
+            <h3>Brute-Force Detection</h3>
+            <p>Identifies repeated failed login attempts
+            and supports temporary account blocking.</p>
+        </div>
+
+        <div class="card">
+            <h3>Risk-Based Alerts</h3>
+            <p>Calculates risk scores and generates
+            alerts based on detected activities.</p>
+        </div>
+
+        <div class="card">
+            <h3>Admin Dashboard</h3>
+            <p>Provides security alerts, notifications,
+            activity records and user management.</p>
+        </div>
+    </div>
+</section>
+
+<section class="tech" id="technologies">
+    <h2 class="section-title">Technologies Used</h2>
+
+    <p class="section-description">
+        Tools and technologies used to develop SecureCampus.
+    </p>
+
+    <div class="grid">
+        <div class="card tech-card">
+            <span>🐍</span>
+            Python
+        </div>
+
+        <div class="card tech-card">
+            <span>🗄️</span>
+            MySQL
+        </div>
+
+        <div class="card tech-card">
+            <span>⚙️</span>
+            Flask
+        </div>
+
+        <div class="card tech-card">
+            <span>🌐</span>
+            HTML5
+        </div>
+
+        <div class="card tech-card">
+            <span>🎨</span>
+            CSS3
+        </div>
+
+        <div class="card tech-card">
+            <span>💻</span>
+            JavaScript
+        </div>
+    </div>
+</section>
+
+<section class="contact">
+    <h2>SecureCampus</h2>
+    <p>Detection and Mitigation of Real-World Data Breaches</p>
+    <p>Department of Information Science and Engineering</p>
+    <p>Stage-1 College Mini Project</p>
+</section>
+
+<footer>
+    © <span id="year"></span> SecureCampus.
+    College Mini Project.
+</footer>
+
+<script>
+    document.getElementById("year").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
