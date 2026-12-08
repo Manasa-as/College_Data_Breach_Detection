@@ -1,0 +1,140 @@
+
+{% extends "base.html" %}
+
+{% block title %}SecureCampus | College Security Portal{% endblock %}
+
+{% block body_class %}role-page{% endblock %}
+
+{% block content %}
+
+<main class="role-container">
+
+    <!-- Header -->
+    <header class="role-header">
+
+        <div class="role-brand-icon">🛡️</div>
+
+        <h1>SecureCampus</h1>
+
+        <p>College Data Breach Detection &amp; Mitigation System</p>
+
+    </header>
+
+    <!-- Welcome Section -->
+    <section class="role-welcome">
+
+        <span class="role-tag">COLLEGE SECURITY PORTAL</span>
+
+        <h2>Welcome to SecureCampus</h2>
+
+        <p>
+            A secure college portal designed to protect student,
+            faculty and administrative information.
+        </p>
+
+    </section>
+
+    <!-- Role Selection -->
+    <section class="role-selection">
+
+        <div class="role-grid">
+
+            <!-- Administrator -->
+            <a href="{{ url_for('auth.admin_login') }}"
+               class="role-card admin-card">
+
+                <div class="role-card-top">
+
+                    <div class="role-icon">🛡️</div>
+
+                    <span class="role-number">ROLE 01</span>
+
+                </div>
+
+                <h3>Administrator</h3>
+
+                <p>
+                    Manage users, monitor security activities
+                    and oversee college data protection.
+                </p>
+
+                <div class="role-action">
+                    <span>Admin Login</span>
+                    <span class="role-arrow">→</span>
+                </div>
+
+            </a>
+
+            <!-- Faculty -->
+            <a href="{{ url_for('auth.faculty_login') }}"
+               class="role-card faculty-card">
+
+                <div class="role-card-top">
+
+                    <div class="role-icon">👨‍🏫</div>
+
+                    <span class="role-number">ROLE 02</span>
+
+                </div>
+
+                <h3>Faculty</h3>
+
+                <p>
+                    Access faculty information and
+                    your college faculty portal.
+                </p>
+
+                <div class="role-action">
+                    <span>Faculty Login</span>
+                    <span class="role-arrow">→</span>
+                </div>
+
+            </a>
+
+            <!-- Student -->
+            <a href="{{ url_for('auth.student_login') }}"
+               class="role-card student-card">
+
+                <div class="role-card-top">
+
+                    <div class="role-icon">🎓</div>
+
+                    <span class="role-number">ROLE 03</span>
+
+                </div>
+
+                <h3>Student</h3>
+
+                <p>
+                    Access your student profile
+                    and academic information.
+                </p>
+
+                <div class="role-action">
+                    <span>Student Login</span>
+                    <span class="role-arrow">→</span>
+                </div>
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="role-footer">
+
+        <div class="role-security">
+            <span>●</span> Secure College Environment
+        </div>
+
+        <p>
+            SecureCampus © 2026 |
+            College Data Breach Detection System
+        </p>
+
+    </footer>
+
+</main>
+
+{% endblock %}

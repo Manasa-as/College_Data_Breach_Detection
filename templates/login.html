@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | SecureCampus</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="login-page">
+
+    <main class="login-container">
+
+        <section class="login-brand">
+
+            <div class="login-shield">🛡️</div>
+
+            <h1>SecureCampus</h1>
+
+            <p>College Data Breach Detection System</p>
+
+            <div class="login-security">
+                <span>●</span> Intelligent Security Monitoring
+            </div>
+
+        </section>
+
+        <section class="login-card">
+
+            <div class="login-heading">
+                <span class="login-label">WELCOME BACK</span>
+                <h2>Sign in to your account</h2>
+                <p>Access your secure college portal.</p>
+            </div>
+
+            {% if error %}
+                <div class="login-error" role="alert">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ url_for('login') }}">
+
+                <div class="login-field">
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="login-field">
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Sign In <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="login-footer">
+                <span>🛡️</span>
+                Protected College Security Portal
+            </div>
+
+        </section>
+
+        <p class="login-copyright">
+            © 2026 SecureCampus. All rights reserved.
+        </p>
+
+    </main>
+
+</body>
+</html>

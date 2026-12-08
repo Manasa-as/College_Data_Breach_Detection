@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Faculty Login | SecureCampus{% endblock %}
+{% block body_class %}login-page faculty-login-page{% endblock %}
+
+{% block content %}
+<main class="login-container">
+
+    <div class="login-brand">
+        <div class="login-shield">🎓</div>
+        <h1>SecureCampus</h1>
+        <p class="login-security">
+            College Data Breach Detection System
+        </p>
+    </div>
+
+    <section class="login-card">
+        <h2 class="login-heading">Faculty Login</h2>
+        <p>Secure access to your faculty portal.</p>
+
+        {% if error %}
+        <div class="login-error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('auth.faculty_login') }}">
+            <label class="login-label" for="username">
+                Faculty Username
+            </label>
+            <input class="login-field"
+                   type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Enter faculty username"
+                   autocomplete="username"
+                   required>
+
+            <label class="login-label" for="password">
+                Faculty Password
+            </label>
+            <input class="login-field"
+                   type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter faculty password"
+                   autocomplete="current-password"
+                   required>
+
+            <button class="login-button" type="submit">
+                Faculty Sign In →
+            </button>
+        </form>
+    </section>
+
+    <p class="login-copyright">
+        SecureCampus © 2026 | Protected College Environment
+    </p>
+</main>
+{% endblock %}

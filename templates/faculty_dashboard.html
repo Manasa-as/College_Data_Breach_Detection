@@ -1,0 +1,172 @@
+
+{% extends "base.html" %}
+
+{% block title %}Faculty Dashboard | SecureCampus{% endblock %}
+
+{% block body_class %}faculty-dashboard-page{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Student Records button */
+    .faculty-records-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 18px;
+        padding: 13px 24px;
+        background: linear-gradient(135deg, #087eaa, #087f83);
+        color: #ffffff !important;
+        text-decoration: none !important;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 9px;
+        border: none;
+        box-shadow: 0 5px 14px rgba(8, 126, 170, 0.18);
+        transition: all 0.25s ease;
+    }
+
+    .faculty-records-link:hover {
+        background: linear-gradient(135deg, #066b91, #066b70);
+        color: #ffffff !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(8, 126, 170, 0.25);
+    }
+
+    .faculty-records-link:focus-visible {
+        outline: 3px solid #35b8d5;
+        outline-offset: 4px;
+    }
+</style>
+
+<main class="faculty-dashboard">
+
+    <!-- HEADER -->
+    <header class="faculty-header">
+
+        <div class="faculty-brand">
+            <h1>🛡️ SecureCampus</h1>
+            <p>College Faculty Portal</p>
+        </div>
+
+        <a href="{{ url_for('auth.logout') }}" class="faculty-logout">
+            Logout →
+        </a>
+
+    </header>
+
+
+    <!-- WELCOME -->
+    <section class="faculty-welcome">
+
+        <h2>Welcome, {{ faculty_name }}!</h2>
+
+        <p>Here's an overview of your faculty account.</p>
+
+    </section>
+
+
+    <!-- PROFILE CARD -->
+    <section class="faculty-profile-card">
+
+        <div class="faculty-avatar">
+            {{ faculty_name[0] | upper if faculty_name else 'F' }}
+        </div>
+
+        <div class="faculty-profile-info">
+            <h2>{{ faculty_name }}</h2>
+            <p>Faculty Account · SecureCampus</p>
+        </div>
+
+    </section>
+
+
+    <!-- FACULTY INFORMATION -->
+    <section class="faculty-information">
+
+        <h2>Faculty Information</h2>
+
+        <div class="faculty-info-grid">
+
+            <div class="faculty-info-card">
+                <span>Username</span>
+                <h3>{{ user.get('username', 'N/A') }}</h3>
+            </div>
+
+            <div class="faculty-info-card">
+                <span>Employee ID</span>
+                <h3>{{ faculty.employee_id or 'N/A' }}</h3>
+            </div>
+
+            <div class="faculty-info-card">
+                <span>Department</span>
+                <h3>{{ faculty.department or 'N/A' }}</h3>
+            </div>
+
+            <div class="faculty-info-card">
+                <span>Faculty ID</span>
+                <h3>{{ faculty.faculty_id or 'N/A' }}</h3>
+            </div>
+
+            <div class="faculty-info-card">
+                <span>Phone Number</span>
+                <h3>{{ faculty.phone or 'Not provided' }}</h3>
+            </div>
+
+            <div class="faculty-info-card">
+                <span>Account Role</span>
+                <h3>Faculty</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STUDENT RECORDS ACCESS -->
+    <section class="faculty-information faculty-student-access">
+
+        <h2>Student Records</h2>
+
+        <p>
+            View registered student information securely.
+            You can access student records belonging to your department.
+            Records are available in read-only mode.
+        </p>
+
+        <a href="{{ url_for('faculty.faculty_student_records') }}"
+           class="faculty-records-link">
+            View Student Records →
+        </a>
+
+    </section>
+
+
+    <!-- SECURITY NOTICE -->
+    <section class="faculty-security-notice">
+
+        <div class="faculty-security-icon">🔐</div>
+
+        <div>
+            <h3>Your Account Is Protected</h3>
+
+            <p>
+                Your faculty account is protected by the SecureCampus
+                security system. Login attempts and student record
+                access activities are monitored to help protect
+                college information.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="faculty-footer">
+        SecureCampus © 2026 | College Data Breach Detection System
+    </footer>
+
+</main>
+
+{% endblock %}

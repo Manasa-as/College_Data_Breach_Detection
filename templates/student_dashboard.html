@@ -1,0 +1,250 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | SecureCampus{% endblock %}
+
+{% block body_class %}student-dashboard-page{% endblock %}
+
+{% block content %}
+
+<style>
+    .student-update-section {
+        margin-top: 25px;
+        padding: 24px;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .student-update-section h3 {
+        margin-bottom: 10px;
+    }
+
+    .student-update-section p {
+        margin-bottom: 15px;
+        color: #64748b;
+    }
+
+    .student-update-form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .student-update-form input {
+        padding: 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        min-width: 220px;
+        max-width: 100%;
+    }
+
+    .student-update-form button {
+        padding: 12px 20px;
+        border: none;
+        border-radius: 8px;
+        background: #173b68;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    .student-update-form button:hover {
+        opacity: 0.9;
+    }
+
+    .student-flash {
+        padding: 12px 16px;
+        margin: 12px 0;
+        border-radius: 8px;
+    }
+
+    .student-flash.success {
+        background: #dcfce7;
+        color: #166534;
+    }
+
+    .student-flash.error {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .student-flash.info {
+        background: #e0f2fe;
+        color: #075985;
+    }
+
+    .student-update-security {
+        margin-top: 15px;
+        font-size: 13px;
+        color: #64748b;
+    }
+</style>
+
+<main class="student-dashboard">
+
+    <!-- HEADER -->
+    <header class="student-header">
+
+        <div>
+            <h1>🛡️ SecureCampus</h1>
+            <p>College Student Portal</p>
+        </div>
+
+        <a href="{{ url_for('auth.logout') }}" class="student-logout">
+            Logout →
+        </a>
+
+    </header>
+
+
+    <!-- WELCOME -->
+    <section class="student-welcome">
+
+        <h2>Welcome, {{ student.student_name }}!</h2>
+
+        <p>Here's an overview of your academic information.</p>
+
+    </section>
+
+
+    <!-- STUDENT PROFILE -->
+    <section class="student-profile-card">
+
+        <div class="student-avatar">
+            {{ student.student_name[0] | upper }}
+        </div>
+
+        <div class="student-profile-info">
+            <h3>{{ student.student_name }}</h3>
+            <p>Student Account · SecureCampus</p>
+        </div>
+
+    </section>
+
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="student-flash {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+
+    <!-- ACADEMIC INFORMATION -->
+    <h3 class="student-section-title">
+        Academic Information
+    </h3>
+
+    <section class="student-info-grid">
+
+        <div class="student-info-card">
+            <span class="student-info-label">University Seat Number</span>
+            <div class="student-info-value">{{ student.usn }}</div>
+        </div>
+
+        <div class="student-info-card">
+            <span class="student-info-label">Department</span>
+            <div class="student-info-value">{{ student.department }}</div>
+        </div>
+
+        <div class="student-info-card">
+            <span class="student-info-label">Current Semester</span>
+            <div class="student-info-value">{{ student.semester }}</div>
+        </div>
+
+        <div class="student-info-card">
+            <span class="student-info-label">Date of Birth</span>
+            <div class="student-info-value">
+                {{ student.date_of_birth or 'Not provided' }}
+            </div>
+        </div>
+
+        <div class="student-info-card">
+            <span class="student-info-label">Phone Number</span>
+            <div class="student-info-value">
+                {{ student.phone or 'Not provided' }}
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- UPDATE CONTACT INFORMATION -->
+    <section class="student-update-section">
+
+        <h3>Update Contact Information</h3>
+
+        <p>
+            You can update your registered phone number.
+            Academic information cannot be changed from this page.
+        </p>
+
+        <form
+            method="POST"
+            action="{{ url_for('student.update_student_phone') }}"
+            class="student-update-form"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token }}"
+            >
+
+            <input
+                type="tel"
+                name="phone"
+                placeholder="Enter phone number"
+                value="{{ student.phone or '' }}"
+                pattern="\+?[0-9]{7,15}"
+                maxlength="15"
+                title="Enter 7 to 15 digits, with an optional leading +"
+            >
+
+            <button type="submit">
+                Update Phone Number
+            </button>
+
+        </form>
+
+        <div class="student-update-security">
+            🔐 Every successful modification is recorded in the
+            SecureCampus activity monitoring system.
+        </div>
+
+    </section>
+
+
+    <!-- SECURITY NOTICE -->
+    <section class="student-security-notice">
+
+        <div class="student-security-icon">🔐</div>
+
+        <div>
+            <h4>Your Account Is Protected</h4>
+
+            <p>
+                Your student information is accessible only through
+                your authenticated account. Login attempts and data
+                modification activities are monitored by the
+                SecureCampus security system.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="student-footer">
+        SecureCampus © 2026 | College Data Breach Detection System
+    </footer>
+
+</main>
+
+{% endblock %}

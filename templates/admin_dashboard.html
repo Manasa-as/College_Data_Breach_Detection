@@ -1,0 +1,654 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | SecureCampus{% endblock %}
+
+{% block body_class %}admin-dashboard-page{% endblock %}
+
+{% block content %}
+
+<div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>SecureCampus</h2>
+                <p>Security Management</p>
+            </div>
+        </div>
+
+        <div class="sidebar-profile">
+            <div class="profile-avatar">A</div>
+            <div>
+                <h4>{{ username }}</h4>
+                <span>Administrator</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-navigation">
+
+            <p class="sidebar-label">MAIN MENU</p>
+
+            <a href="#overview" class="sidebar-link active">
+                <span>▦</span>
+                Overview
+            </a>
+
+            <a href="#alerts" class="sidebar-link">
+                <span>⚠</span>
+                Security Alerts
+            </a>
+
+            <a href="#notifications" class="sidebar-link">
+                <span>♢</span>
+                Notifications
+                {% if unread_notifications > 0 %}
+                    <span class="sidebar-count">{{ unread_notifications }}</span>
+                {% endif %}
+            </a>
+
+            <a href="#activities" class="sidebar-link">
+                <span>◷</span>
+                Activity Monitoring
+            </a>
+
+            <a href="{{ url_for('admin.admin_users') }}" class="sidebar-link">
+                <span>👥</span>
+                User Management
+            </a>
+
+            <p class="sidebar-label">ACCOUNT</p>
+
+            <a href="{{ url_for('auth.logout') }}" class="sidebar-link logout-link">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <span class="online-indicator"></span>
+            Security System Active
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+
+        <!-- HEADER -->
+        <header class="admin-topbar">
+
+            <div>
+                <h1>Administrator Dashboard</h1>
+                <p>Monitor and manage your college database security.</p>
+            </div>
+
+            <div class="admin-topbar-right">
+                <div class="admin-role-badge">
+                    <span>●</span> Admin Panel
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview" class="dashboard-section">
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Welcome back, {{ username }}!</h2>
+                    <p>Here is your SecureCampus security overview.</p>
+                </div>
+
+                <div class="system-status">
+                    <span class="online-indicator"></span>
+                    System Monitoring
+                </div>
+            </div>
+
+
+            <!-- MAIN STATISTICS -->
+            <div class="admin-stats-grid">
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon users-icon">♙</div>
+                    <div>
+                        <p>Total Users</p>
+                        <h2>{{ total_users }}</h2>
+                        <span>Registered accounts</span>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon active-icon">✓</div>
+                    <div>
+                        <p>Active Accounts</p>
+                        <h2>{{ active_users }}</h2>
+                        <span>Currently active</span>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon blocked-icon">⊘</div>
+                    <div>
+                        <p>Blocked Accounts</p>
+                        <h2>{{ blocked_users }}</h2>
+                        <span>Restricted accounts</span>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon alerts-icon">⚠</div>
+                    <div>
+                        <p>Total Alerts</p>
+                        <h2>{{ total_alerts }}</h2>
+                        <span>Detected security threats</span>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- SECURITY STATISTICS -->
+            <div class="security-overview-grid">
+
+                <div class="security-overview-card">
+                    <div class="overview-card-icon critical-icon">!</div>
+                    <div>
+                        <p>Critical Alerts</p>
+                        <h3>{{ critical_alerts }}</h3>
+                    </div>
+                </div>
+
+                <div class="security-overview-card">
+                    <div class="overview-card-icon high-icon">↑</div>
+                    <div>
+                        <p>High Severity</p>
+                        <h3>{{ high_alerts }}</h3>
+                    </div>
+                </div>
+
+                <div class="security-overview-card">
+                    <div class="overview-card-icon open-icon">◷</div>
+                    <div>
+                        <p>Open Alerts</p>
+                        <h3>{{ open_alerts }}</h3>
+                    </div>
+                </div>
+
+                <div class="security-overview-card">
+                    <div class="overview-card-icon notification-icon">♢</div>
+                    <div>
+                        <p>Unread Notifications</p>
+                        <h3>{{ unread_notifications }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- RISK SCORE -->
+            <div class="risk-summary-card">
+
+                <div>
+                    <h3>Average Security Risk Score</h3>
+                    <p>Average risk score of recorded security alerts</p>
+                </div>
+
+                <div class="risk-score-display">
+                    <strong>{{ average_risk_score }}</strong>
+                    <span>/ 100</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SECURITY ALERT MANAGEMENT -->
+        <section class="dashboard-section" id="alerts">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Security Alerts Management</h2>
+                    <p>Monitor, filter and manage detected security threats.</p>
+                </div>
+
+                <span class="alert-total">
+                    {{ alerts|length }} Alerts
+                </span>
+            </div>
+
+
+            <!-- FILTERS -->
+            <form method="GET"
+                  action="{{ url_for('admin.admin_dashboard') }}"
+                  class="alert-filter-form">
+
+                <div class="filter-group">
+                    <label for="severity">Severity</label>
+
+                    <select name="severity" id="severity">
+
+                        <option value="">All Severities</option>
+
+                        <option value="critical"
+                            {% if severity_filter == 'critical' %}selected{% endif %}>
+                            Critical
+                        </option>
+
+                        <option value="high"
+                            {% if severity_filter == 'high' %}selected{% endif %}>
+                            High
+                        </option>
+
+                        <option value="medium"
+                            {% if severity_filter == 'medium' %}selected{% endif %}>
+                            Medium
+                        </option>
+
+                        <option value="low"
+                            {% if severity_filter == 'low' %}selected{% endif %}>
+                            Low
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="status">Alert Status</label>
+
+                    <select name="status" id="status">
+
+                        <option value="">All Statuses</option>
+
+                        <option value="open"
+                            {% if status_filter == 'open' %}selected{% endif %}>
+                            Open
+                        </option>
+
+                        <option value="investigating"
+                            {% if status_filter == 'investigating' %}selected{% endif %}>
+                            Investigating
+                        </option>
+
+                        <option value="resolved"
+                            {% if status_filter == 'resolved' %}selected{% endif %}>
+                            Resolved
+                        </option>
+
+                    </select>
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="alert_type">Alert Type</label>
+
+                    <select name="alert_type" id="alert_type">
+
+                        <option value="">All Alert Types</option>
+
+                        {% for alert_type in alert_types %}
+                            <option value="{{ alert_type }}"
+                                {% if type_filter == alert_type %}selected{% endif %}>
+                                {{ alert_type.replace('_', ' ') }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <button type="submit" class="filter-btn">
+                    Apply Filters
+                </button>
+
+                <a href="{{ url_for('admin.admin_dashboard') }}"
+                   class="reset-filter-btn">
+                    Reset
+                </a>
+
+            </form>
+
+
+            <!-- ALERT TABLE -->
+            <div class="alert-table-wrapper">
+
+                <table class="alert-management-table">
+
+                    <thead>
+                        <tr>
+                            <th>Alert ID</th>
+                            <th>User ID</th>
+                            <th>Alert Type</th>
+                            <th>Severity</th>
+                            <th>Risk Score</th>
+                            <th>Description & Risk Reason</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for alert in alerts %}
+
+                        <tr>
+
+                            <td>#{{ alert.alert_id }}</td>
+
+                            <td>{{ alert.user_id or '-' }}</td>
+
+                            <td>
+                                {{ (alert.alert_type or 'Unknown').replace('_', ' ') }}
+                            </td>
+
+                            <td>
+                                <span class="severity-badge severity-{{ alert.severity|lower }}">
+                                    {{ alert.severity|capitalize }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <strong>{{ alert.risk_score or 0 }}/100</strong>
+                            </td>
+
+                            <td class="alert-description">
+
+                                <p>
+                                    {{ alert.description or 'No description available' }}
+                                </p>
+
+                                {% if alert.risk_reason %}
+                                    <small>
+                                        <strong>Risk reason:</strong>
+                                        {{ alert.risk_reason }}
+                                    </small>
+                                {% else %}
+                                    <small>No additional risk explanation.</small>
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                <span class="alert-status-badge status-{{ alert.alert_status|lower }}">
+                                    {{ alert.alert_status|capitalize }}
+                                </span>
+                            </td>
+
+                            <td>{{ alert.created_at }}</td>
+
+                            <td>
+
+                                <form method="POST"
+                                      action="{{ url_for('admin.update_alert_status', alert_id=alert.alert_id) }}"
+                                      class="alert-status-form">
+
+                                    <select name="alert_status"
+                                            aria-label="Update alert status">
+
+                                        <option value="open"
+                                            {% if alert.alert_status|lower == 'open' %}selected{% endif %}>
+                                            Open
+                                        </option>
+
+                                        <option value="investigating"
+                                            {% if alert.alert_status|lower == 'investigating' %}selected{% endif %}>
+                                            Investigating
+                                        </option>
+
+                                        <option value="resolved"
+                                            {% if alert.alert_status|lower == 'resolved' %}selected{% endif %}>
+                                            Resolved
+                                        </option>
+
+                                    </select>
+
+                                    <button type="submit" class="update-alert-btn">
+                                        Update
+                                    </button>
+
+                                </form>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="9" class="no-alerts-message">
+                                No security alerts match your filters.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- ADMIN NOTIFICATIONS -->
+        <section class="dashboard-section" id="notifications">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Administrator Notifications</h2>
+                    <p>Stay informed about detected security threats.</p>
+                </div>
+
+                <span class="notification-total">
+                    {{ unread_notifications }} Unread
+                </span>
+            </div>
+
+
+            <div class="notifications-list">
+
+                {% for notification in notifications %}
+
+                <div class="notification-card
+                    {% if not notification.is_read %}unread-notification{% else %}read-notification{% endif %}">
+
+                    <div class="notification-card-header">
+
+                        <div class="notification-title">
+                            <span class="notification-icon">⚠</span>
+
+                            <div>
+                                <h3>
+                                    {{ (notification.alert_type or 'Security Alert').replace('_', ' ') }}
+                                </h3>
+
+                                <p>
+                                    Notification #{{ notification.notification_id }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <span class="severity-badge severity-{{ notification.severity|lower }}">
+                            {{ notification.severity|capitalize }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="notification-details">
+
+                        <p>
+                            {{ notification.description or 'No description available' }}
+                        </p>
+
+                        <div class="notification-meta">
+
+                            <span>
+                                User: {{ notification.username or 'Unknown' }}
+                            </span>
+
+                            <span>
+                                Alert ID: #{{ notification.alert_id }}
+                            </span>
+
+                            <span>
+                                Risk Score: {{ notification.risk_score or 0 }}/100
+                            </span>
+
+                        </div>
+
+                        <p class="notification-date">
+                            {{ notification.notification_created_at }}
+                        </p>
+
+                    </div>
+
+
+                    <div class="notification-card-footer">
+
+                        {% if notification.is_read %}
+
+                            <span class="notification-status read-status">
+                                <span>✓</span> Read
+                            </span>
+
+                        {% else %}
+
+                            <form method="POST"
+                                  action="{{ url_for('admin.mark_notification_as_read', notification_id=notification.notification_id) }}"
+                                  class="notification-action-form">
+
+                                <button type="submit" class="mark-read-btn">
+                                    <span>✓</span>
+                                    Mark as Read
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                {% else %}
+
+                <div class="empty-notifications">
+                    <span>✓</span>
+                    <h3>No Notifications</h3>
+                    <p>There are currently no administrator notifications.</p>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- ACTIVITY MONITORING -->
+        <section class="dashboard-section" id="activities">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent User Activities</h2>
+                    <p>Monitor user activities recorded by SecureCampus.</p>
+                </div>
+
+                <span class="activity-total">
+                    {{ activities|length }} Activities
+                </span>
+            </div>
+
+
+            <div class="activity-table-wrapper">
+
+                <table class="activity-management-table">
+
+                    <thead>
+                        <tr>
+                            <th>Log ID</th>
+                            <th>User</th>
+                            <th>Activity Type</th>
+                            <th>Description</th>
+                            <th>IP Address</th>
+                            <th>Status</th>
+                            <th>Date & Time</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for activity in activities %}
+
+                        <tr>
+
+                            <td>#{{ activity.log_id }}</td>
+
+                            <td>
+                                {{ activity.username or 'Unknown' }}
+                            </td>
+
+                            <td>
+                                {{ (activity.activity_type or 'Unknown').replace('_', ' ') }}
+                            </td>
+
+                            <td>
+                                {{ activity.description or '-' }}
+                            </td>
+
+                            <td>
+                                {{ activity.ip_address or '-' }}
+                            </td>
+
+                            <td>
+                                <span class="activity-status activity-{{ activity.status|lower }}">
+                                    {{ activity.status }}
+                                </span>
+                            </td>
+
+                            <td>{{ activity.created_at }}</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="7" class="no-alerts-message">
+                                No recent activities found.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="admin-dashboard-footer">
+            <p>© 2026 SecureCampus | College Data Breach Detection and Mitigation System</p>
+            <span>Administrator Panel</span>
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}

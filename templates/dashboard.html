@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | College Security System</title>
+</head>
+<body>
+
+    <h1>College Data Breach Detection System</h1>
+
+    <h2>Welcome, {{ user.username }}!</h2>
+
+    <p>Your role: {{ user.role }}</p>
+
+    {% if user.role == "admin" %}
+        <h3>Admin Dashboard</h3>
+        <p>Monitor users, activities and security alerts.</p>
+
+    {% elif user.role == "faculty" %}
+        <h3>Faculty Dashboard</h3>
+        <p>Access permitted student and academic information.</p>
+
+    {% elif user.role == "student" %}
+        <h3>Student Dashboard</h3>
+        <p>View your student information.</p>
+    {% endif %}
+
+    <a href="{{ url_for('auth.logout') }}">Logout</a>
+
+</body>
+</html>

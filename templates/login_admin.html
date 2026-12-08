@@ -1,0 +1,59 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admin Login | SecureCampus{% endblock %}
+{% block body_class %}login-page admin-login-page{% endblock %}
+
+{% block content %}
+<main class="login-container">
+
+    <div class="login-brand">
+        <div class="login-shield">🛡️</div>
+        <h1>SecureCampus</h1>
+        <p class="login-security">
+            College Data Breach Detection System
+        </p>
+    </div>
+
+    <section class="login-card">
+        <h2 class="login-heading">Administrator Login</h2>
+        <p>Secure access to the college security control panel.</p>
+
+        {% if error %}
+        <div class="login-error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('auth.admin_login') }}">
+            <label class="login-label" for="username">
+                Admin Username
+            </label>
+            <input class="login-field"
+                   type="text"
+                   id="username"
+                   name="username"
+                   placeholder="Enter admin username"
+                   autocomplete="username"
+                   required>
+
+            <label class="login-label" for="password">
+                Admin Password
+            </label>
+            <input class="login-field"
+                   type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter admin password"
+                   autocomplete="current-password"
+                   required>
+
+            <button class="login-button" type="submit">
+                Admin Sign In →
+            </button>
+        </form>
+    </section>
+
+    <p class="login-copyright">
+        SecureCampus © 2026 | Protected College Environment
+    </p>
+</main>
+{% endblock %}

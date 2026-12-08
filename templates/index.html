@@ -1,0 +1,65 @@
+
+{% extends "base.html" %}
+
+{% block title %}SecureCampus | College Security Portal{% endblock %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block content %}
+
+<main class="home-container">
+
+    <header class="home-header">
+        <h1>🛡️ SecureCampus</h1>
+        <p>College Data Breach Detection & Mitigation System</p>
+    </header>
+
+    <section class="home-welcome">
+        <h2>Welcome to SecureCampus</h2>
+        <p>
+            A secure college portal designed to protect student,
+            faculty and administrative information.
+        </p>
+    </section>
+
+    <section class="role-selection">
+
+        <h3>Select Your Login Role</h3>
+
+        <div class="role-grid">
+
+            <a href="{{ url_for('auth.admin_login') }}"
+               class="role-card">
+                <div class="role-icon">🛡️</div>
+                <h4>Administrator</h4>
+                <p>Manage users and monitor security activities.</p>
+                <span>Admin Login →</span>
+            </a>
+
+            <a href="{{ url_for('auth.faculty_login') }}"
+               class="role-card">
+                <div class="role-icon">👨‍🏫</div>
+                <h4>Faculty</h4>
+                <p>Access faculty information and portal.</p>
+                <span>Faculty Login →</span>
+            </a>
+
+            <a href="{{ url_for('auth.student_login') }}"
+               class="role-card">
+                <div class="role-icon">🎓</div>
+                <h4>Student</h4>
+                <p>Access your student profile and academic details.</p>
+                <span>Student Login →</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    <footer class="home-footer">
+        SecureCampus © 2026 | College Data Breach Detection System
+    </footer>
+
+</main>
+
+{% endblock %}

@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Login | SecureCampus{% endblock %}
+{% block body_class %}login-page student-login-page{% endblock %}
+
+{% block content %}
+<main class="login-container">
+
+    <div class="login-brand">
+        <div class="login-shield">🎓</div>
+        <h1>SecureCampus</h1>
+        <p class="login-security">
+            College Data Breach Detection System
+        </p>
+    </div>
+
+    <section class="login-card">
+        <h2 class="login-heading">Student Login</h2>
+        <p>Secure access to your student portal.</p>
+
+        {% if error %}
+        <div class="login-error" role="alert">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('auth.student_login') }}">
+            <label class="login-label" for="usn">
+                University Seat Number
+            </label>
+            <input class="login-field"
+                   type="text"
+                   id="usn"
+                   name="usn"
+                   placeholder="Enter your USN"
+                   autocomplete="username"
+                   required>
+
+            <label class="login-label" for="student_name">
+                Student Name
+            </label>
+            <input class="login-field"
+                   type="text"
+                   id="student_name"
+                   name="student_name"
+                   placeholder="Enter your full name"
+                   required>
+
+            <label class="login-label" for="date_of_birth">
+                Date of Birth
+            </label>
+            <input class="login-field"
+                   type="date"
+                   id="date_of_birth"
+                   name="date_of_birth"
+                   required>
+
+            <label class="login-label" for="password">
+                Password
+            </label>
+            <input class="login-field"
+                   type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   required>
+
+            <button class="login-button" type="submit">
+                Student Sign In →
+            </button>
+        </form>
+    </section>
+
+    <p class="login-copyright">
+        SecureCampus © 2026 | Protected College Environment
+    </p>
+</main>
+{% endblock %}
